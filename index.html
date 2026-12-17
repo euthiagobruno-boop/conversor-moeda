@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="Pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConversorMoeda</title>
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+<video class="video-fundo" 
+autoplay 
+muted
+loop
+playsinline
+src="./assets/video-background.mp4" 
+type="video/mp4"></video>
+
+
+    <main class="main">
+
+
+        <label>
+            Converter <b>de</b>
+            <select>
+                <option>R$ Brasileiro</option>
+            </select>
+        </label>
+
+
+         <label>
+            Converter <b>de</b>
+            <select>
+                <option>US$ Dolar Americano</option>
+                <option>€ Euro</option>
+            </select>
+        </label>
+
+
+        <label class="valor"> Valor
+            <input placeholder="10.000,00">
+        </label>
+
+
+
+        <button>converter</button>
+
+
+
+        <section class="segunda-main"> 
+            <div class="caixa">
+                <img class="logo-br" src="./assets/bandeira_brasil_100x100.png" alt="logo-bandeira-br">
+                <p class="real">Real</p>
+                <p>R$ 0,00</p>
+            </div>
+
+           <img class="ceta" src="./assets/ceta-neon-50x50.png" alt="ceta-neon"> 
+
+            <div class="caixa">
+                <img class="logo-eua" src="./assets/bandeira_eua_100x100.png" alt="logo-bandeira-eua">
+                <p class="valor">Dolar</p>
+                <p class="valor">US$ 0,00</p>
+            </div>
+        </section>
+
+        
+
+    </main>
+
+
+
+
+
+    <script src="./arquivo.js"></script>
+</body>
+
+</html>
