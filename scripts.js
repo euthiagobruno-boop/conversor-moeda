@@ -23,7 +23,7 @@ function ouvirBotao(){
 
   const dolarhoje = 5.0 // aqui e um exemplo do valor do dolar //
   const eurohoje = 7.00 // valor fixo do euro 
-
+  const bitcoinHoje = 9.95 // valor da moeda 
    // criar uma variavel onde ela vai pegar cada valor e dividir //
 
  if(seletorMoeda.value == "dolar"){
@@ -43,6 +43,16 @@ function ouvirBotao(){
   }).format(inputValor / eurohoje)
 
  }
+
+ if (seletorMoeda.value == 'bitcoin'){
+  valorConvertido.innerHTML =  "₿ " + new Intl.NumberFormat("de-DE",{
+    style: "currency",
+    currency:"USD"
+  }).format(inputValor/bitcoinHoje)
+
+ }
+
+
 
   valorConverter.innerHTML = new Intl.NumberFormat("Pt-br",{
     style: "currency", // newIntl e usada para oraganizar os numeros de acordo com a moeda de caa pais 
@@ -69,6 +79,11 @@ function trocarMoeda(){
     if(seletorMoeda.value == 'euro'){
       trocar.innerHTML = 'Euro'
       imagemMoeda.src="./assets/euro.png"
+    }
+
+    if (seletorMoeda.value == 'bitcoin'){
+      trocar.innerHTML='Bitcoin'
+      imagemMoeda.src="./assets/bitcoin.png"
     }
 
     ouvirBotao() //chamar a funcao assim quando trocar a moeda o valor ja muda de acordo
