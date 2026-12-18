@@ -4,8 +4,11 @@ if (video) {
   video.play().catch(() => {});
 }
 
-const convertButton = document.querySelector(".convert-button")
 
+
+
+const convertButton = document.querySelector(".convert-button")
+const seletorMoeda = document.querySelector(".seletor")
 
 
 
@@ -16,12 +19,30 @@ function ouvirBotao(){
   const valorConvertido = document.querySelector(".valor-convertido")//valor ja convertido para outras moedas//
   
   // ja com todos os dados aqui mapeados posso fazer a logica que e a conta //
+ console.log(seletorMoeda.value)
 
-  const dolarHoje = 5.2 // aqui e um exemplo do valor do dolar //
-  const euro = 7.00
+  const dolarhoje = 5.0 // aqui e um exemplo do valor do dolar //
+  const eurohoje = 7.00 // valor fixo do euro 
 
+   // criar uma variavel onde ela vai pegar cada valor e dividir //
 
-  const soma = inputValor / dolarHoje // criar uma variavel onde ela vai pegar cada valor e dividir //
+ if(seletorMoeda.value == "dolar"){
+
+  valorConvertido.innerHTML = new Intl.NumberFormat("en-US",{
+    style: "currency",
+    currency: "USD"
+  }).format(inputValor / dolarhoje)
+
+ }
+
+ if(seletorMoeda.value == "euro"){
+
+   valorConvertido.innerHTML = new Intl.NumberFormat("de-DE",{
+    style: "currency",
+    currency: "EUR"
+  }).format(inputValor / eurohoje)
+
+ }
 
   valorConverter.innerHTML = new Intl.NumberFormat("Pt-br",{
     style: "currency", // newIntl e usada para oraganizar os numeros de acordo com a moeda de caa pais 
@@ -29,12 +50,9 @@ function ouvirBotao(){
   }).format(inputValor)// aqui vai trocar o valor do html usando o innerHtml //
 
 
-  valorConvertido.innerHTML = new Intl.NumberFormat("en-US",{
-    style: "currency",
-    currency: "USD"
-  }).format(soma)
+ 
   
-  console.log(soma)
+
 }
 
 convertButton.addEventListener("click",ouvirBotao)
