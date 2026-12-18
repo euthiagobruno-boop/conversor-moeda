@@ -35,7 +35,7 @@ function ouvirBotao(){
 
  }
 
- if(seletorMoeda.value == "euro"){
+ if(seletorMoeda.value == "euro"){ //nao esquecer de colocar o .value 
 
    valorConvertido.innerHTML = new Intl.NumberFormat("de-DE",{
     style: "currency",
@@ -55,6 +55,27 @@ function ouvirBotao(){
 
 }
 
-convertButton.addEventListener("click",ouvirBotao)
+
+function trocarMoeda(){
+   const trocar = document.getElementById("moeda")
+   //criei uma variavel e mapiei ela com o getElement pq coloquei no meu html um id nela 
+    const imagemMoeda = document.querySelector(".logo-eua")
+
+    if (seletorMoeda.value == 'dolar'){
+
+        trocar.innerHTML = 'Dolar Americano' // dentro do if vai ser a variavel criada dentro da funcao 
+        imagemMoeda.src="./assets/eua.png"
+    }
+    if(seletorMoeda.value == 'euro'){
+      trocar.innerHTML = 'Euro'
+      imagemMoeda.src="./assets/euro.png"
+    }
+
+    ouvirBotao() //chamar a funcao assim quando trocar a moeda o valor ja muda de acordo
+
+  }
+
+seletorMoeda.addEventListener("change", trocarMoeda)// nao esquecer de sempre chamar a funcao criada 
+convertButton.addEventListener("click",ouvirBotao) // nao esquecer de chamar a funcao criadao 
 
  
